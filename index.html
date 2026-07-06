@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mountain Rush Runner</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <canvas id="game" width="1280" height="720" aria-label="Mountain Rush Runner game"></canvas>
+
+      <section id="home" class="overlay home-screen">
+        <div class="home-bg"></div>
+        <div class="home-content">
+          <div class="home-visual">
+            <img class="home-logo" src="assets/logo.png" alt="Mountain Rush logo">
+            <img class="home-shot" src="plan/gamescreen.png" alt="Mountain runner character preview">
+          </div>
+          <div class="home-panel">
+            <p class="eyebrow">Endless Runner</p>
+            <h1>Blinkit Rush</h1>
+            <div class="instructions" aria-label="Game controls">
+              <p>PC: Space or Up jumps, press again for a higher double jump.</p>
+              <p>Mobile: tap Jump twice to climb higher, tap Slide to dodge low hazards.</p>
+            </div>
+            <button id="startBtn" class="primary-btn" type="button">Start</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pausePanel" class="overlay small-panel hidden" aria-live="polite">
+        <div class="dialog">
+          <h2>Paused</h2>
+          <button id="resumeBtn" class="primary-btn" type="button">Resume</button>
+          <button id="restartPauseBtn" class="secondary-btn" type="button">Restart</button>
+        </div>
+      </section>
+
+      <div class="hud" aria-hidden="true">
+        <button id="pauseBtn" class="icon-btn" type="button" title="Pause">II</button>
+        <div class="hud-card"><span>Score</span><strong id="score">0</strong></div>
+        <div class="hud-card coin-readout"><span>Coins</span><strong id="coins">0</strong></div>
+        <div class="hud-card"><span>Best</span><strong id="best">0</strong></div>
+        <div id="hearts" class="hearts"></div>
+      </div>
+
+      <div class="touch-controls" aria-hidden="true">
+        <button id="slideTouch" type="button">Slide</button>
+        <button id="jumpTouch" type="button">Jump</button>
+      </div>
+    </main>
+    <script src="src/game.js"></script>
+  </body>
+</html>
