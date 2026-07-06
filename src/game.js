@@ -4,6 +4,9 @@ const coinImage = new Image();
 coinImage.src = "assets/logo.png";
 const faceImage = new Image();
 faceImage.src = "assets/face.png";
+const backgroundMusic = new Audio("sound/dhurandhar.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.06;
 
 const ui = {
   home: document.getElementById("home"),
@@ -41,9 +44,7 @@ const state = {
   obstacles: [],
   coinsList: [],
   camera: 0,
-  audio: null,
-  musicTimer: null,
-  musicStep: 0
+  audio: null
 };
 
 const player = {
@@ -96,7 +97,7 @@ function resetGame() {
   ui.pausePanel.classList.add("hidden");
   updateHud();
   ensureAudio();
-  startMusic();
+  restartMusic();
   beep(220, 0.06, "triangle", 0.035);
 }
 
@@ -136,35 +137,32 @@ function beep(freq, duration, type = "sine", volume = 0.04) {
 }
 
 function startMusic() {
-  if (!state.audio || state.musicTimer) return;
-  const melody = [262, 330, 392, 330, 294, 370, 440, 370];
-  state.musicStep = 0;
-  state.musicTimer = window.setInterval(() => {
-    if (state.mode !== "playing") return;
-    const note = melody[state.musicStep % melody.length];
-    const bass = state.musicStep % 2 === 0 ? 131 : 147;
-    beep(note, 0.12, "triangle", 0.018);
-    beep(bass, 0.16, "sine", 0.012);
-    state.musicStep += 1;
-  }, 260);
+  backgroundMusic.volume = 0.06;
+  backgroundMusic.play().catch(() => {
+    // Browsers can reject audio until a direct user gesture; the next Start/Resume will try again.
+  });
 }
 
 function stopMusic() {
-  if (!state.musicTimer) return;
-  window.clearInterval(state.musicTimer);
-  state.musicTimer = null;
+  backgroundMusic.pause();
+}
+
+function restartMusic() {
+  stopMusic();
+  backgroundMusic.currentTime = 0;
+  startMusic();
 }
 
 function playHitSound() {
-  beep(130, 0.08, "sawtooth", 0.06);
-  setTimeout(() => beep(82, 0.12, "square", 0.045), 55);
+  beep(130, 0.1, "sawtooth", 0.1);
+  setTimeout(() => beep(82, 0.16, "square", 0.085), 55);
 }
 
 function playGameOverSound() {
   stopMusic();
-  beep(220, 0.12, "triangle", 0.055);
-  setTimeout(() => beep(165, 0.14, "triangle", 0.05), 130);
-  setTimeout(() => beep(98, 0.28, "sawtooth", 0.045), 290);
+  beep(220, 0.14, "triangle", 0.095);
+  setTimeout(() => beep(165, 0.18, "triangle", 0.085), 130);
+  setTimeout(() => beep(98, 0.34, "sawtooth", 0.075), 300);
 }
 
 function jump() {
